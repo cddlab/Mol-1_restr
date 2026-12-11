@@ -401,8 +401,15 @@ class SampleDictToFeatures:
         feature_dict["frame_atom_index"] = torch.Tensor(
             token_array_with_frame.get_annotation("frame_atom_index")
         ).long()
-        if self.input_dict.get("restraints_config") is not None:
+        restraints_config = self.input_dict.get("restraints_config")
+        # A ligand opt-in alone applies the default conformer restraints; hetero marks
+        # exactly the non-polymer entities here.
+        if restraints_config is not None or (
+            "conformer_restraints" in atom_array.get_annotation_categories()
+            and bool((atom_array.conformer_restraints & atom_array.hetero).any())
+        ):
             feature_dict["atom_array"] = atom_array
             feature_dict["smiles_by_chain"] = self.smiles_by_chain
-            feature_dict["restraints_config"] = self.input_dict["restraints_config"]
+            if restraints_config is not None:
+                feature_dict["restraints_config"] = restraints_config
         return feature_dict, atom_array, token_array

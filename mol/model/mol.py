@@ -657,7 +657,11 @@ class Mol(nn.Module):
         )
         combined_restraints = None
         restraints_config = input_feature_dict.get("restraints_config")
-        if restraints_config is not None:
+        # The featurizer stores atom_array only for a config or a ligand opt-in.
+        if (
+            restraints_config is not None
+            or input_feature_dict.get("atom_array") is not None
+        ):
             from rgi_toolkit.combined import CombinedRestraints
             from rgi_toolkit.mol1.adapter import Mol1Adapter
 
