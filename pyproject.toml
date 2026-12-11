@@ -34,7 +34,7 @@ classifiers = [
 # The torch bound here is only a floor; the `cuda` extras narrow it to the
 # range whose default PyPI wheel matches their operator wheels.
 dependencies = [
-  "rgi-toolkit @ git+https://github.com/cddlab/rgi_toolkit.git",
+  "rgi-toolkit @ git+https://github.com/cddlab/rgi_toolkit.git@v1.0.0",
   "torch>=2.7",
   "click>=8.1.0",
   "numpy>=2.0",
